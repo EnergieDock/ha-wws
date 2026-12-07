@@ -3,6 +3,7 @@
   "name": "WestfalenWIND Ökostrom smart",
   "categories": ["energy.energy_prices", "sensors"],
   "codeowners": ["@ed-julian", "@dennis-schoen"],
+  "connectivity": ["cloud"],
   "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/EnergieDock/ha-wws",
