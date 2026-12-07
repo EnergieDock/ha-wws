@@ -31,7 +31,7 @@
                 "name": "Nächster Energiepreis"
             },
             "updated_at": {
-                "name": "Zuletzt aktualisiert"
+                "name": "Letzte Aktualisierung"
             },
             "yesterdays_consumption": {
                 "name": "Verbrauch gestern"

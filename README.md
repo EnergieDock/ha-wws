@@ -27,8 +27,8 @@ ha_integration_type | service
 ha_quality_scale | bronze
 
 > [!NOTE]
-> The **WestfalenWIND Ökostrom smart** provides sensors with the current energy prices and your own energy consumption from the dynamic tariff of your WestfalenWIND Ökostrom smart account.
-> With it, you can see the dynamic quarter-hour prices in Home Assistant and adjust your consumption to them, for example with automations.
+> The **WestfalenWIND Ökostrom smart Home Assistant Integration** provides sensors with the current energy prices and your own energy consumption from the dynamic tariff of your WestfalenWIND Ökostrom smart account.
+> With it, you can see the **dynamic quarter-hour prices** in Home Assistant and adjust your **consumption** to them, for example with automations.
 
 ## Use cases
 
@@ -40,10 +40,14 @@ ha_quality_scale | bronze
 
 You need an account for the [WestfalenWIND Ökostrom smart app](https://play.google.com/store/apps/details?id=de.energiedock.dynamit_app.wws&hl=de). If you don't have an account yet, you can register in the app or at [web.wws.dynatarif.de](https://web.wws.dynatarif.de/).
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Add this repository directly to your Home Assistant
 [![Open your Home Assistant instance and open the ha-wws repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=EnergieDock&repository=ha-wws&category=integration)
+<!-- ha-marketplace:exclude-end -->
+
+## Configuration
 
 ### Configuration Steps
 1. Browse to your Home Assistant instance.
@@ -75,9 +79,9 @@ The integration creates the following sensors. All of them belong to one device.
 
 | | |
 |---|---|
-| ⚡ **Current energy price** | The price per kWh in the current quarter-hour, in €/kWh. |
-| 🕑 **Next energy price** | The price per kWh in the next quarter-hour, in €/kWh. |
-| 📈 **Yesterday's consumption** | Your consumption in kWh. The day is split into 15-minute intervals, like the prices. The sensor shows the interval that matches the current time on the previous day. |
+| ⚡ **Current energy price** | The price per `kWh` in the current quarter-hour, in `€/kWh`. |
+| 🕑 **Next energy price** | The price per `kWh` in the next quarter-hour, in `€/kWh`. |
+| 📈 **Yesterday's consumption** | Your consumption in `kWh`. The day is split into 15-minute intervals, like the prices. The sensor shows the interval that matches the current time on the previous day. |
 | ℹ️ **Last updated** | A diagnostic sensor with the time of the last successful data update. |
 
 ## Removing the integration
