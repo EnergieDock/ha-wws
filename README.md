@@ -1,4 +1,4 @@
-# WestfalenWIND Ökostrom Smart
+# WestfalenWIND Ökostrom smart
 
 [![Latest release](https://img.shields.io/github/v/release/EnergieDock/ha-wws?label=release&color=00e5ff)](https://github.com/Mastershort/ha-wws/releases)
 [![Home Assistant Marketplace](https://img.shields.io/badge/Marketplace-default-41BDF5?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/integrations/marketplace/)

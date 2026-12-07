@@ -1,0 +1,18 @@
+{
+  "domain": "wws",
+  "name": "WestfalenWIND Ökostrom smart",
+  "categories": ["energy.energy_prices", "sensors"],
+  "codeowners": ["@ed-julian", "@dennis-schoen"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/EnergieDock/ha-wws",
+  "issue_tracker": "https://github.com/EnergieDock/ha-wws/issues",
+  "version": "1.0.0",
+  "homekit": {},
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "quality_scale": "bronze",
+  "requirements": ["pyEnergieDock==0.2.1"],
+  "ssdp": [],
+  "zeroconf": []
+}

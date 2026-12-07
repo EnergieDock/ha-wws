@@ -1,0 +1,41 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Account is already configured"
+        },
+        "error": {
+            "cannot_connect": "Failed to connect",
+            "invalid_auth": "Invalid authentication",
+            "unknown": "Unexpected error"
+        },
+        "step": {
+            "user": {
+                "data": {
+                    "password": "Password",
+                    "username": "Email"
+                },
+                "data_description": {
+                    "password": "Password for your account",
+                    "username": "Email address for your account"
+                },
+                "description": "Don't have an account yet? [Register here]({register_url})"
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "current_energy_price": {
+                "name": "Current energy price"
+            },
+            "next_energy_price": {
+                "name": "Next energy price"
+            },
+            "updated_at": {
+                "name": "Last updated"
+            },
+            "yesterdays_consumption": {
+                "name": "Yesterday's consumption"
+            }
+        }
+    }
+}
