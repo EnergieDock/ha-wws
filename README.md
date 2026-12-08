@@ -1,6 +1,6 @@
 # WestfalenWIND Home Assistant Integration
 
-[![Latest release](https://img.shields.io/github/v/release/EnergieDock/ha-wws?label=release&color=00e5ff)](https://github.com/Mastershort/ha-wws/releases)
+[![Latest release](https://img.shields.io/github/v/release/EnergieDock/ha-wws?label=release&color=00e5ff)](https://github.com/EnergieDock/ha-wws/releases)
 [![Home Assistant Marketplace](https://img.shields.io/badge/Marketplace-default-41BDF5?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/integrations/marketplace/)
 
 ### The official home assistant integration for the dynamic electricity tariff by WestfalenWIND
@@ -11,6 +11,10 @@ account credentials and provides sensors for current and upcoming energy
 prices as well as energy consumption for the contract/metering point linked
 to the account. The integration is set up via the UI (config flow) and uses
 cloud polling.
+
+> [!NOTE]
+> With this integration, you can see the **dynamic quarter-hour prices** in Home Assistant and adjust your **consumption** to them, for example with automations.
+> **This is the official Home Assistant integration for WestfalenWIND Ökostrom smart, which meets the validation criteria for a Core integration.**
 
 | | |
 ---|---
@@ -25,10 +29,6 @@ ha_domain | wws
 ha_platforms | sensor
 ha_integration_type | service
 ha_quality_scale | bronze
-
-> [!NOTE]
-> The **WestfalenWIND Ökostrom smart Home Assistant Integration** provides sensors with the current energy prices and your own energy consumption from the dynamic tariff of your WestfalenWIND Ökostrom smart account.
-> With it, you can see the **dynamic quarter-hour prices** in Home Assistant and adjust your **consumption** to them, for example with automations.
 
 ## Use cases
 
