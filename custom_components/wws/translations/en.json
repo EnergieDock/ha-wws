@@ -9,6 +9,16 @@
             "unknown": "Unexpected error"
         },
         "step": {
+            "reauth_confirm": {
+                "data": {
+                    "password": "Password",
+                    "username": "Email"
+                },
+                "data_description": {
+                    "password": "Password for your account",
+                    "username": "Email address for your account"
+                }
+            },
             "user": {
                 "data": {
                     "password": "Password",
