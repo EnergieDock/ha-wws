@@ -133,8 +133,7 @@ class WwsSensor(CoordinatorEntity[WwsCoordinator], SensorEntity):
                 [
                     (_parse_datetime(price_period["start"]), price)
                     for price_period in self._price_periods
-                    if (price := _price_value(price_period, "price_eur_kwh"))
-                    is not None
+                    if (price := _price_value(price_period, "price_ct_kwh")) is not None
                 ],
                 key=lambda point: point[0],
             )

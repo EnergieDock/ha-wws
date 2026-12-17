@@ -124,6 +124,92 @@ async def test_config_flow_cannot_connect(
     assert len(mock_setup_entry.mock_calls) == 1
 
 
+async def test_config_flow_reauth_updates_credentials(
+    hass: HomeAssistant, mock_setup_entry: AsyncMock
+) -> None:
+    """Test valid reauthentication updates the config entry."""
+    mock_entry = MockConfigEntry(
+        domain=DOMAIN,
+        title="WestfalenWIND Ökostrom smart",
+        data={"username": "test@wws.de", "password": "old-test-password"},
+        unique_id="test@wws.de",
+    )
+    mock_entry.add_to_hass(hass)
+
+    result = await mock_entry.start_reauth_flow(hass)
+
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "reauth_confirm"
+
+    with patch(
+        "homeassistant.components.wws.config_flow.DynamiT.async_login",
+        new_callable=AsyncMock,
+    ):
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"],
+            {"username": "test@wws.de", "password": "new-test-password"},
+        )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "reauth_successful"
+    assert mock_entry.data == {
+        "username": "test@wws.de",
+        "password": "new-test-password",
+    }
+    assert len(mock_setup_entry.mock_calls) == 1
+
+
+async def test_config_flow_reauth_invalid_auth(
+    hass: HomeAssistant, mock_setup_entry: AsyncMock
+) -> None:
+    """Test invalid reauthentication credentials are rejected."""
+    mock_entry = MockConfigEntry(
+        domain=DOMAIN,
+        title="WestfalenWIND Ökostrom smart",
+        data={"username": "test@wws.de", "password": "old-test-password"},
+        unique_id="test@wws.de",
+    )
+    mock_entry.add_to_hass(hass)
+
+    result = await mock_entry.start_reauth_flow(hass)
+
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "reauth_confirm"
+    flow_id = result["flow_id"]
+
+    with patch(
+        "homeassistant.components.wws.config_flow.DynamiT.async_login",
+        new_callable=AsyncMock,
+        side_effect=EdAuthError("Invalid credentials"),
+    ) as mock_login:
+        result = await hass.config_entries.flow.async_configure(
+            flow_id,
+            {"username": "test@wws.de", "password": "wrong-test-password"},
+        )
+
+        assert result["type"] is FlowResultType.FORM
+        assert result["step_id"] == "reauth_confirm"
+        assert result["errors"] == {"base": "invalid_auth"}
+        assert mock_entry.data == {
+            "username": "test@wws.de",
+            "password": "old-test-password",
+        }
+
+        mock_login.side_effect = None
+        result = await hass.config_entries.flow.async_configure(
+            flow_id,
+            {"username": "test@wws.de", "password": "new-test-password"},
+        )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "reauth_successful"
+    assert mock_entry.data == {
+        "username": "test@wws.de",
+        "password": "new-test-password",
+    }
+    assert len(mock_setup_entry.mock_calls) == 1
+
+
 async def test_config_flow_already_configured(hass: HomeAssistant) -> None:
     """Test integration is already configured."""
     mock_entry = MockConfigEntry(
@@ -263,7 +349,7 @@ async def test_setup_entry_fetches_data_on_startup(
         {
             "start": (start := datetime(2024, 1, 1, 12, minute, tzinfo=UTC)),
             "end": start + timedelta(minutes=15),
-            "price_eur_kwh": value,
+            "price_ct_kwh": value,
         }
         for minute, value in ((0, 35), (15, 35), (30, 34), (45, 34))
     ]
@@ -313,7 +399,7 @@ async def test_measurement_fetch_failure_recovers(
         {
             "start": (start := datetime(2024, 1, 1, 12, minute, tzinfo=UTC)),
             "end": start + timedelta(minutes=15),
-            "price_eur_kwh": 35,
+            "price_ct_kwh": 35,
         }
         for minute in (0, 15, 30, 45)
     ]
@@ -370,7 +456,7 @@ async def test_price_rolls_over_at_quarter_hour(
         {
             "start": (start := datetime(2024, 1, 1, 12, minute, tzinfo=UTC)),
             "end": start + timedelta(minutes=15),
-            "price_eur_kwh": value,
+            "price_ct_kwh": value,
         }
         for minute, value in ((0, 35), (15, 35), (30, 34), (45, 34))
     ]
